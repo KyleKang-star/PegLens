@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<meta name="description" content="Check a Solana hyUSD recovery claim against pool activity with a dated, bilingual analysis and downloadable evidence.">
+<title>PegLens · Solana / hyUSD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#142f2b;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1120px,94%);margin:auto}header,nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:76px;border-bottom:1px solid #cdd5cc}.logo{font-size:24px;letter-spacing:-1px;font-weight:750;display:flex;align-items:center;gap:9px}
+.logo:before{content:'';width:22px;height:22px;border:5px solid #146453;border-radius:50%;box-shadow:inset 0 0 0 4px #f4f5ef;background:#e66c46}
+a{color:#156756;text-underline-offset:3px}button{border:1px solid #c5d0c8;padding:9px 15px;cursor:pointer;border-radius:8px;font:inherit;font-size:14px;color:inherit;background:transparent}button.on,button:hover{background:#164739;color:white;border-color:#164739}
+.small,footer{font-size:14px;color:#526a62}.cap{letter-spacing:1.35px;font:600 13px/1.6 ui-monospace,monospace;text-transform:uppercase}
+.intro{padding:28px 0 20px}h1,h2,p{margin:0}h1{font-size:clamp(27px,3.6vw,44px);letter-spacing:-.04em;line-height:1.24;margin:5px 0}h2{font-size:19px;letter-spacing:-.025em}
+.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}section,aside{background:#fff;border:1px solid #dae1da;border-radius:18px;padding:24px;min-width:0}
+aside{background:#153e37;color:white;border:none;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+aside .cap{color:#b7ebc3}aside p{color:#e2f1e7;font-size:16px}
+big{font-size:40px;line-height:1.4;font-weight:600;letter-spacing:-1.5px}
+em{color:#b24121;background:#fff0e7;border-radius:8px;padding:6px 9px;font-style:normal;font-weight:600}
+#plot{width:100%;height:180px;display:block;touch-action:pan-y;cursor:crosshair}
+#segments{display:flex;gap:4px;height:50px;margin:14px 0}#segments i{flex:1;background:#42665e;border-radius:3px}#segments .lit{background:#bef99c}
+#ledger{margin-top:16px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}
+th,td{padding:12px;border-bottom:1px solid #e5e9e4}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-size:14px;color:#526a62}td:nth-child(3){font-weight:bold}td span{margin-left:8px;font-size:12px;color:#62756d}
+#filters{gap:4px;flex-wrap:wrap;justify-content:start}#filters button{font-size:14px;padding:7px 10px}
+footer{padding:18px 0 40px}#readout{font:13px/1.6 ui-monospace,monospace;color:#526a62}
+#note{margin:14px 0;background:#eef4e9;padding:12px 16px;border-radius:10px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.flex,footer{flex-wrap:wrap}section,aside{padding:16px}header{height:62px}.logo{font-size:20px}button{padding:7px 9px}nav{gap:6px}.intro{padding:20px 0}#plot{height:150px}big{font-size:32px}#segments{height:32px}.small{font-size:13px}#time{display:block}}
+#release:not([hidden]){display:flex;align-items:center;gap:20px;margin-right:12px;font-size:14px}#watch{color:#156756;border:none;text-decoration:underline;text-underline-offset:3px;padding:6px 0}#watch:hover{background:transparent;color:#102f24}dialog{width:min(94vw,960px);border:none;border-radius:16px;padding:18px;color:inherit}dialog::backdrop{background:#0c211cbd}video{width:100%;max-height:70vh;display:block;margin:10px auto;background:#0c211c}
+@media(max-width:610px){header:has(#release:not([hidden])){height:auto;padding:12px 0;position:relative;min-height:92px;align-items:flex-start}.logo{line-height:36px}#release:not([hidden]){position:absolute;bottom:3px;left:0}#time{letter-spacing:.3px}#filters button{font-size:13px;padding:7px}#readout{font-size:12px}}
+</style>
+<header><div class=logo>PegLens</div><nav><div id=release hidden><button id=watch>Watch demo</button><a href="PegLens-source.zip" download id=code>Source ZIP</a></div><button id=lang>中文</button><button id=download class=on></button></nav></header>
+<main>
+<div class=intro><div class="cap flex"><span>Solana &nbsp; / &nbsp; hyUSD</span><span id=time></span></div><h1 id=title></h1><div class=small><a href="https://www.coingecko.com/en/api" target="_blank" rel=noopener>Powered by Coingecko API</a> &nbsp; + &nbsp; <a id=source href="https://www.geckoterminal.com/" target="_blank" rel=noopener></a> &nbsp; · &nbsp; <a id=mint target=_blank rel=noopener></a></div></div>
+<div class=grid>
+<section><div class="flex small"><b id=chartTitle></b><span id=low></span></div>
+<div class=flex><big id=price></big><em id=delta></em></div>
+<svg id=plot role=img tabindex=0></svg><div class=flex><span id=readout></span><span class=small id=hint></span></div></section>
+<aside><div class=cap id=key></div><div><big id=count></big><div id=segments></div><p id=insight></p></div><p id=med></p></aside>
+</div>
+<section id=ledger><div class=flex><h2 id=heading></h2><nav id=filters></nav></div>
+<p id=note></p><div class=scroll><table><thead id=columns></thead><tbody id=rows></tbody></table></div>
+</section>
+<footer id=method></footer>
+</main>
+<dialog id=player aria-labelledby=film>
+<div class=flex><h2 id=film>PegLens · 0:47</h2><button id=dismiss>Close</button></div>
+<video controls playsinline preload=none aria-label="PegLens demonstration with English captions"></video>
+<a id=savefilm href="PegLens-demo.mp4" download>Save video</a>
+</dialog>
+<script src=snapshot.js></script>
+<script src=app.js></script>
+</html>
